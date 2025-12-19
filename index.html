@@ -1,0 +1,522 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تري Chic - متجر الملابس الفاخرة</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        /* ترويسة الموقع - تبدو احترافية جداً */
+        .site-header {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #e91e63;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 32px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #e91e63;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .cta-button {
+            background: #e91e63;
+
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(233,30,99,0.3);
+        }
+        
+        /* قسم المنتجات */
+        .products-section {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+        
+        .product-grid {
+
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-img {
+            height: 250px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #999;
+        }
+        
+        .product-info {
+            padding: 20px;
+
+        }
+        
+        .product-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .product-price {
+            color: #e91e63;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        
+        /* نافذة تسجيل الدخول - الجزء المهم */
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .login-box {
+            background: white;
+
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            text-align: center;
+            animation: popup 0.3s ease;
+        }
+        
+        @keyframes popup {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .login-title {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .login-text {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+        
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #e91e63;
+        }
+        
+        .telegram-note {
+            background: #f0f8ff;
+            border: 1px solid #c3d9ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: right;
+        }
+        
+
+        .telegram-icon {
+            color: #0088cc;
+            font-size: 20px;
+            margin-left: 5px;
+        }
+        
+        .submit-btn {
+            background: #e91e63;
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background: #d81b60;
+        }
+        
+        /* الرسالة بعد إرسال الكود */
+        .result-message {
+            display: none;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+
+            margin: 50px auto;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 5px solid #e91e63;
+        }
+        
+        .warning-icon {
+            font-size: 60px;
+            color: #ff9800;
+            margin-bottom: 20px;
+        }
+        
+        .reveal-text {
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        
+        .security-tips {
+            background: #fff8e1;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: right;
+        }
+        
+        .tips-title {
+            color: #ff6f00;
+            margin-bottom: 10px;
+
+        }
+        
+        /* الفوتر */
+        .site-footer {
+            background: #333;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .footer-disclaimer {
+            background: #ffebee;
+            color: #c62828;
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+            border-top: 3px solid #c62828;
+            display: none; /* مخفي حتى تكشفه */
+        }
+    </style>
+</head>
+<body>
+    <!-- الموقع يبدو حقيقياً تماماً في البداية -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">👗</span>
+                تري Chic
+            </a>
+
+            <nav class="nav-links">
+                <a href="#">الرئيسية</a>
+                <a href="#">النساء</a>
+                <a href="#">الرجال</a>
+                <a href="#">الأطفال</a>
+                <a href="#">عروض خاصة</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <h1 class="hero-title">أزياء تناسب شخصيتك</h1>
+        <p class="hero-subtitle">اكتشف أحدث صيحات الموضة بأسعار تنافسية</p>
+        <button class="cta-button" onclick="showLogin()">تسوق الآن واحصل على خصم 30%</button>
+    </section>
+
+    <section class="products-section">
+        <h2 class="section-title">🛍️ المنتجات الأكثر مبيعاً</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img">👗</div>
+                <div class="product-info">
+                    <div class="product-name">فستان سهرة طويل</div>
+                    <div class="product-price">299 ريال</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">🧥</div>
+
+                <div class="product-info">
+                    <div class="product-name">معطف شتوي فاخر</div>
+                    <div class="product-price">459 ريال</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">👕</div>
+                <div class="product-info">
+                    <div class="product-name">قميص قطني مطرز</div>
+                    <div class="product-price">189 ريال</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">👟</div>
+                <div class="product-info">
+                    <div class="product-name">حذاء رياضي حديث</div>
+                    <div class="product-price">329 ريال</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نافذة تسجيل الدخول - تظهر عند الضغط على "تسوق الآن" -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-box">
+            <h2 class="login-title">🔐 تسجيل الدخول</h2>
+            <p class="login-text">لتتمكن من الشراء والاستفادة من العروض، يرجى تسجيل الدخول عبر حسابك</p>
+            
+            <div class="input-group">
+
+                <label for="phoneNumber">رقم الجوال:</label>
+                <input type="tel" id="phoneNumber" class="input-field" placeholder="05X XXX XXXX" required>
+            </div>
+            
+            <div class="telegram-note">
+                <p>📱 سنرسل لك كود تحقق على <strong>تلغرام</strong> للتأكد من هويتك</p>
+                <p><small>يرجى التأكد من تطبيق تلغرام مفتوح على جهازك</small></p>
+            </div>
+            
+            <div class="input-group">
+                <label for="verifyCode">كود التحقق المرسل على تلغرام:</label>
+                <input type="text" id="verifyCode" class="input-field" placeholder="أدخل الكود المكون من 6 أرقام" required>
+            </div>
+            
+            <button class="submit-btn" onclick="processLogin()">تأكيد وتسجيل الدخول</button>
+            <p style="margin-top: 15px; font-size: 14px; color: #666;">بالنقر على تأكيد، أنت توافق على <a href="#" style="color: #e91e63;">شروط الخصوصية</a></p>
+        </div>
+    </div>
+
+    <!-- الرسالة التي تظهر بعد "الاختراق" -->
+    <div class="result-message" id="resultMessage">
+        <div class="warning-icon">⚠️</div>
+
+        <h2 style="color: #e91e63;">لحظة! لقد كاد حسابك يُسرق!</h2>
+        
+        <div class="reveal-text">
+            <p><strong>هذا الموقع ليس حقيقياً!</strong> إنها تجربة توعوية لتوضيح كيف يتم سرقة الحسابات.</p>
+            
+            <p style="margin: 15px 0; padding: 10px; background: #f0f0f0; border-radius: 5px;">
+                <strong>لو كان هذا موقعاً احتيالياً حقيقياً:</strong><br>
+                1️⃣ كان سيتم سرقة رقم هاتفك<br>
+                2️⃣ كان سيتم اختراق حساب تلغرامك عند إدخال الكود<br>
+                3️⃣ المحتال سيراسل أصدقاءك ويطلب أموالاً<br>
+                4️⃣ قد تفقد جميع محادثاتك وبياناتك
+            </p>
+        </div>
+        
+        <div class="security-tips">
+            <h3 class="tips-title">🛡️ دروس مستفادة لحمايتك:</h3>
+            <ul style="text-align: right; padding-right: 20px;">
+                <li style="margin-bottom: 8px;"><strong>لا ترسل كود التحقق أبداً لأي شخص</strong></li>
+                <li style="margin-bottom: 8px;"><strong>تأكد من صحة الموقع قبل إدخال بياناتك</strong></li>
+                <li style="margin-bottom: 8px;"><strong>فعل التحقق بخطوتين على جميع حساباتك</strong></li>
+                <li><strong>علم أسرتك وأصدقاءك بهذه المخاطر</strong></li>
+            </ul>
+        </div>
+        
+
+        <button onclick="resetPage()" style="margin-top: 20px; padding: 12px 30px; background: #4CAF50; color: white; border: none; border-radius: 6px; cursor: pointer;">
+            👁️ شاهد كيف تمت المحاولة
+        </button>
+    </div>
+
+    <!-- الفوتر - يظهر بعد الكشف -->
+    <div class="footer-disclaimer" id="footerDisclaimer">
+        ⚠️ تحذير: هذا موقع توعوي تجريبي فقط. لا نبيع أي منتجات حقيقية. 
+        الهدف هو التوعية ضد سرقة الحسابات عبر الهندسة الاجتماعية. 
+        تمت جميع المراحل بموافقة خطية من المشاركين.
+    </div>
+
+    <footer class="site-footer">
+        <p>© 2023 تري Chic - جميع الحقوق محفوظة</p>
+        <p style="margin-top: 10px; opacity: 0.8; font-size: 14px;">هذا الموقع جزء من حملة توعوية ضد الجرائم الإلكترونية</p>
+    </footer>
+
+    <script>
+        // 1. تظهر نافذة التسجيل عند الضغط على "تسوق الآن"
+        function showLogin() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+        
+        // 2. معالجة "الاختراق" عند إدخال الكود
+        function processLogin() {
+            const phone = 
+
+document.getElementById('phoneNumber').value;
+            const code = document.getElementById('verifyCode').value;
+            
+            if (!phone || !code) {
+                alert('يرجى ملء جميع الحقول');
+                return;
+            }
+            
+            // إخفاء نافذة التسجيل
+            document.getElementById('loginModal').style.display = 'none';
+            
+            // محاكاة تأخير كما لو كان الاختراق يحدث
+            setTimeout(() => {
+                // إظهار الرسالة التوعوية
+                document.getElementById('resultMessage').style.display = 'block';
+                
+                // إظهار التحذير في الفوتر
+                document.getElementById('footerDisclaimer').style.display = 'block';
+                
+                // تحريك الصفحة للرسالة
+                document.getElementById('resultMessage').scrollIntoView({behavior: 'smooth'});
+                
+
+                // رسالة تنبيه
+                alert('🔓 لو كان هذا حقيقياً، لتم اختراق حسابك الآن!\n\nشكراً لمشاركتك في هذه التجربة التوعوية.');
+            }, 1500);
+        }
+        
+        // 3. إعادة تعيين الصفحة
+        function resetPage() {
+            document.getElementById('resultMessage').style.display = 'none';
+            document.getElementById('footerDisclaimer').style.display = 'none';
+            document.getElementById('phoneNumber').value = '';
+            document.getElementById('verifyCode').value = '';
+            
+            // إظهار كيف تتم العملية (للشرح)
+            alert('كيف تعمل هذه الطريقة:\n\n1. الموقع يطلب رقم هاتفك\n2. يرسل طلب تسجيل دخول لتلغرام\n3. عندما تدخل الكود، يصل نفس الكود للمحتال\n4. المحتال يدخل حسابك ويسيطر عليه');
+        }
+        
+        // إغلاق النافذة عند النقر خارجها
+        document.getElementById('loginModal').addEventListener('click', function(e) {
+            if (e.target.id === 'loginModal') {
+                this.style.display = 'none';
+            }
+
+        });
+    </script>
+</body>
+</html>
